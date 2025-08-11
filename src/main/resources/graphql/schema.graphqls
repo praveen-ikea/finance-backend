@@ -1,0 +1,52 @@
+type Query {
+    userById(id: ID!): User
+    users: [User]
+    allUserNames: KeyValue
+    fetchPaymentsAndInterestByUserId(userId: ID!): AllDetails
+}
+
+type User {
+    id: ID!
+    name: String
+    phone: Float
+    address: String
+    reference: String
+    status: String
+}
+
+type KeyValue {
+    key: String
+    value: String
+}
+
+type Mutation {
+    createUser(name: String, phone: Float, address: String, reference: String, status: String): User
+    updateUser(id: ID!, name: String, phone: Float, address: String, reference: String): User
+    deleteUser(id: ID!): Boolean
+    createPayment(userId: ID!, amount: Float, date: String, interestRate: Float, interestType: String): Payments
+    createReceivable(userId: ID!, amountPaid: Float, amountPaidDate: String): Receivables
+}
+
+type Payments{
+    id: ID!
+    userId: ID!
+    amount: Float
+    date: String
+    interestRate: Float
+    interestType: String
+}
+
+type Receivables {
+    id: ID!
+    userId: ID!
+    amountPaid: Float
+    amountPaidDate: String
+}
+
+type AllDetails{
+    user: User
+    payments: Payments
+    receivables: Receivables
+    interestToBePaid: Float
+    targetDateOfInterest : String
+}
